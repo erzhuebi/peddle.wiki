@@ -393,6 +393,87 @@ fn main() {
 }
 ```
 
+
+---
+
+# Keyboard Line Input Example
+
+This example uses `readline()`, `waitkey()`, `key()`, and boolean literals together.
+
+```peddle
+fn main() {
+    var name char[32]
+    var secret char[16]
+    var line char[32]
+    var n int
+    var k char
+    var done bool
+
+    cls()
+    textcolor(1)
+
+    done = false
+
+    putstr(0, 0, "READLINE TEST")
+    putstr(0, 2, "NAME? ")
+    gotoxy(6, 2)
+
+    n = readline(name, true, 16)
+
+    clear(line)
+    copy(line, "HELLO ")
+    append(line, name)
+    putstr(0, 4, line)
+
+    clear(line)
+    copy(line, "LEN ")
+    append(line, itoa(n))
+    putstr(0, 5, line)
+
+    putstr(0, 7, "SECRET? ")
+    gotoxy(8, 7)
+
+    n = readline(secret, false, 8)
+
+    clear(line)
+    copy(line, "SECRET LEN ")
+    append(line, itoa(n))
+    putstr(0, 9, line)
+
+    putstr(0, 11, "PRESS ANY KEY")
+    k = waitkey()
+
+    clear(line)
+    copy(line, "KEY ")
+    append(line, itoa(k))
+    putstr(0, 13, line)
+
+    putstr(0, 15, "PRESS Q TO QUIT")
+
+    while done == false {
+        k = key()
+
+        if k == 'q' {
+            done = true
+        }
+
+        if k == 'Q' {
+            done = true
+        }
+    }
+
+    gotoxy(0, 22)
+}
+```
+
+Expected behavior:
+
+1. `NAME?` echoes typed characters and accepts at most 16 characters.
+2. The program prints `HELLO <name>` and the stored length.
+3. `SECRET?` accepts at most 8 characters without echoing them.
+4. `waitkey()` blocks at `PRESS ANY KEY`.
+5. The final loop uses non-blocking `key()` and exits when `Q` is pressed.
+
 ---
 
 [Back to documentation index](README.md)
